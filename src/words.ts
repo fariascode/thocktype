@@ -89,13 +89,19 @@ export const plain = (w: string) => w.normalize('NFD').replace(/[\u0301\u0308]/g
 
 // punct: capitals + punctuation (ignored for code, which already has symbols); numbers: mixes in numbers
 // rng: pass a seeded generator to get the same words for everyone (daily challenge)
-export function randomWords(lang: Lang, n: number, { punct = false, numbers = false, pool }: WordOpts = {}, rng = Math.random): string[] {
+export function randomWords(lang: Lang, n: number, { punct = false, numbers = false, pool, vary = true }: WordOpts & { vary?: boolean } = {}, rng = Math.random): string[] {
   const list = listFor(lang, pool)
   if (!list) return [] // not loaded yet: call loadFreq first
   const out: string[] = []
+  const picked: string[] = [] // raw words, before capitals, punctuation or numbers
   let capNext = true
   for (let i = 0; i < n; i++) {
     let w = pick(list, rng)
+    // variety: no word from the last 12, and (in natural languages) at most 2 words of 3 letters or less in a row.
+    // vary=false keeps the seeded daily text identical for everyone; the try limit keeps tiny lists from looping
+    const short = (x: string) => x.length <= 3 && !isCode(lang)
+    for (let k = 0; vary && k < 20 && (picked.slice(-12).includes(w) || (short(w) && picked.length >= 2 && picked.slice(-2).every(short))); k++) w = pick(list, rng)
+    picked.push(w)
     // code: tokens with no letters (=, {}, %) show up about a third as often as words, like in real code
     if (isCode(lang)) for (let k = 0; k < 2 && !/\p{L}/u.test(w); k++) w = pick(list, rng)
     if (numbers && Math.random() < 0.12) w = String(Math.floor(Math.random() * 10 ** (1 + Math.floor(Math.random() * 4))))
