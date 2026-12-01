@@ -755,7 +755,7 @@ export default function App() {
       </header>
 
       {onFriends ? <FriendsPage uid={uid} onOpenProfile={name => go(`/u/${name}`)} onSignIn={() => setAuth('login')} />
-        : onBoard ? <LeaderboardPage uid={uid} hasUsername={!!me?.username} lang={tl(s)} onOpenProfile={name => go(`/u/${name}`)} />
+        : onBoard ? <LeaderboardPage uid={uid} hasUsername={!!me?.username} lang={tl(s)} onOpenProfile={name => go(`/u/${name}`)} onOpenFriends={() => go('/amigos')} />
         : profileName ? <ProfilePage username={profileName} theme={s.theme} isMe={me?.username === profileName} uid={uid} onSignIn={() => setAuth('login')} />
         : view === 'history' ? <>
           <div className="card">

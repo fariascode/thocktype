@@ -3,11 +3,11 @@ import { useEffect, useRef, useState } from 'react'
 import { loadBoard, type Board, type BoardRow } from './leaderboard'
 import { BASE_LANGS, CODE_LANGS, EXTRA_LANGS, LANGS, isCode, type Lang } from './words'
 
-type Props = { uid?: string; hasUsername: boolean; lang: Lang; onOpenProfile: (username: string) => void }
+type Props = { uid?: string; hasUsername: boolean; lang: Lang; onOpenProfile: (username: string) => void; onOpenFriends: () => void }
 
 // All-time / weekly leaderboard for 15, 30 and 60 s tests. Your own row is always included, even outside the top 50.
-export default function LeaderboardPage({ uid, hasUsername, lang, onOpenProfile }: Props) {
-  const [b, setB] = useState<Board>({ lang, value: 30, pool: 200, week: false }) // 30 s is the app's default test
+export default function LeaderboardPage({ uid, hasUsername, lang, onOpenProfile, onOpenFriends }: Props) {
+  const [b, setB] = useState<Board>({ lang, value: 30, pool: 200, week: false, friends: false }) // 30 s is the app's default test
   const [rows, setRows] = useState<BoardRow[] | null | 'error'>(null)
   const list = useRef<HTMLOListElement>(null)
   useEffect(() => {
@@ -18,6 +18,8 @@ export default function LeaderboardPage({ uid, hasUsername, lang, onOpenProfile 
   }, [b, uid])
 
   const me = Array.isArray(rows) ? rows.find(r => r.is_me) : undefined
+  // the friends board shows only you when nobody you added has a result here yet
+  const alone = b.friends && Array.isArray(rows) && rows.every(r => r.is_me)
   const chip = <K extends keyof Board>(k: K, v: Board[K], label: string) =>
     <button key={String(v)} className={b[k] === v ? 'on' : ''} onClick={() => setB({ ...b, [k]: v })}>{label}</button>
   const jumpToMe = () => list.current?.querySelector('.me')?.scrollIntoView({ block: 'center', behavior: 'smooth' })
@@ -46,12 +48,16 @@ export default function LeaderboardPage({ uid, hasUsername, lang, onOpenProfile 
           )}
           {!isCode(b.lang) && <div className="seg">{chip('pool', 200, '200')}{chip('pool', null, '1k')}{chip('pool', 5000, '5k')}{chip('pool', 10000, '10k')}</div>}
           <div className="seg">{chip('week', false, t('siempre'))}{chip('week', true, t('esta semana'))}</div>
+          {uid && <div className="seg">{chip('friends', false, t('todos'))}{chip('friends', true, t('amigos'))}</div>}
         </div>
 
         <div className="ranking">
           {rows === null && <p className="hint">{t('cargando ranking…')}</p>}
           {rows === 'error' && <p className="hint">{t('sin conexión: el ranking se verá cuando vuelvas a estar en línea')}</p>}
-          {Array.isArray(rows) && !rows.length && <p className="hint">{t('aún nadie en este ranking. ¡haz un test de {n} s y sé el primero!', { n: b.value })}</p>}
+          {alone && (
+            <p className="hint">{t('ninguno de tus amigos tiene un resultado en este ranking todavía.')} <button className="inline-btn" onClick={onOpenFriends}>{t('buscar amigos')}</button></p>
+          )}
+          {Array.isArray(rows) && !rows.length && !b.friends && <p className="hint">{t('aún nadie en este ranking. ¡haz un test de {n} s y sé el primero!', { n: b.value })}</p>}
           {Array.isArray(rows) && rows.length > 0 && (
             <ol ref={list}>
               {rows.map((r, i) => (
