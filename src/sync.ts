@@ -30,7 +30,7 @@ const locked = <T,>(fn: () => Promise<T>): Promise<T> => {
   return run
 }
 
-export type Synced = { history: Result[]; daily: Record<string, DailyEntry>; keys: KeyStats; bigrams: Bigrams }
+export type Synced = { history: Result[]; daily: Record<string, DailyEntry>; keys: KeyStats; bigrams: Bigrams; failed?: boolean } // failed: something couldn't sync, the rest still did
 
 function claimDevice(uid: string) {
   const owner = localStorage.getItem(OWNER)
@@ -87,10 +87,18 @@ async function pullDown(uid: string) {
   saveDailyAll(mergeDaily(loadDaily(), data as DailyRow[]))
 }
 
-const snapshot = (): Synced => ({ history: loadHistory(), daily: loadDaily(), keys: loadKeys(), bigrams: loadBigrams() })
+const snapshot = (failed = false): Synced => ({ history: loadHistory(), daily: loadDaily(), keys: loadKeys(), bigrams: loadBigrams(), ...(failed && { failed }) })
 
 // on sign-in / app start: upload what's new, then bring in other devices' data
-export const syncAll = (uid: string) => locked(async () => { claimDevice(uid); await pushUp(uid); await pullDown(uid); return snapshot() })
+// each half runs even if the other fails: a result the server rejects must not stop other devices' tests from arriving
+// (before, a failed upload skipped the download and the level in the header stayed lower than the profile's)
+export const syncAll = (uid: string) => locked(async () => {
+  claimDevice(uid)
+  let failed = false
+  try { await pushUp(uid) } catch { failed = true }
+  try { await pullDown(uid) } catch { if (failed) throw new Error('sync failed'); failed = true } // both failed: report it, keep local data
+  return snapshot(failed)
+})
 
 // after a test or when the connection comes back: upload only
 export const syncUp = (uid: string) => locked(async () => { claimDevice(uid); await pushUp(uid); return snapshot() })

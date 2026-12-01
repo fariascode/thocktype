@@ -267,7 +267,7 @@ export default function App() {
   const [syncState, setSyncState] = useState<'idle' | 'syncing' | 'ok' | 'error'>('idle')
   const applySync = useCallback((p: Promise<Synced>) => {
     setSyncState('syncing')
-    p.then(d => { setHistory(d.history); setDaily(d.daily); setKeyStats(d.keys); setSyncState('ok') })
+    p.then(d => { setHistory(d.history); setDaily(d.daily); setKeyStats(d.keys); setSyncState(d.failed ? 'error' : 'ok') })
       .catch(() => setSyncState('error')) // data stays local and is retried on the next sync
   }, [])
   useEffect(() => {
