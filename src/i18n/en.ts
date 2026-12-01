@@ -214,5 +214,7 @@ const en: Record<string, string> = {
   'eso no parece una copia de ajustes de ThockType': "that doesn't look like a ThockType settings copy",
   'no encontré ningún ajuste que se pueda usar': "I couldn't find any usable settings in it",
   'medianoche': 'midnight', 'bosque': 'forest', 'neón': 'neon', 'café': 'coffee', 'arena': 'sand', 'menta': 'mint',
+  // friends board
+  'ninguno de tus amigos tiene un resultado en este ranking todavía.': 'none of your friends has a result on this board yet.', 'buscar amigos': 'find friends',
 }
 export default en
