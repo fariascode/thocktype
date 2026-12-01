@@ -28,7 +28,7 @@ export default function CommandPalette({ commands, onClose }: Props) {
 
   return (
     <div className="palette-backdrop" onMouseDown={onClose}>
-      <div className="palette" role="dialog" aria-label="comandos" onMouseDown={e => e.stopPropagation()}>
+      <div className="palette" role="dialog" aria-label={t('comandos')} onMouseDown={e => e.stopPropagation()}>
         <input autoFocus value={q} placeholder={t('busca un comando…')} aria-label={t('buscar comando')}
           role="combobox" aria-expanded="true" aria-controls="palette-list" aria-activedescendant={shown[active] ? `cmd-${shown[active].id}` : undefined}
           onChange={e => { setQ(e.target.value); setSel(0) }} onKeyDown={onKey} />

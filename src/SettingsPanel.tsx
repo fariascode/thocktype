@@ -262,7 +262,7 @@ export default function SettingsPanel({ a, onChange, onClose, onPreviewSound, pr
                     <li key={name} className={justSaved === name ? 'fresh' : ''}>
                       <span>{name}</span>
                       <button onClick={() => { onApplyPreset(name); onClose() }}>{t('aplicar')}</button>
-                      <button onClick={() => onDeletePreset(name)} aria-label={`borrar ${name}`}>✕</button>
+                      <button onClick={() => onDeletePreset(name)} aria-label={t('borrar {name}', { name })}>✕</button>
                     </li>
                   ))}
                 </ul>
