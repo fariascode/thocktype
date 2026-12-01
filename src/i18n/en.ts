@@ -205,7 +205,7 @@ const en: Record<string, string> = {
   'enlaces': 'links', 'contacto': 'contact', 'cambiar tema': 'change theme', 'versión publicada · ver el cambio en GitHub': 'published version · see the change on GitHub',
   'velocidad de cada palabra': 'speed of each word',
   // settings: themes and backup
-  'originales': 'originals', 'populares': 'popular', 'tema al azar': 'random theme', 'sorpréndeme': 'surprise me',
+  'duración': 'duration', 'borrar {name}': 'delete {name}', 'originales': 'originals', 'populares': 'popular', 'tema al azar': 'random theme', 'sorpréndeme': 'surprise me',
   'distinto en cada visita': 'new one every visit', 'al abrir ThockType se elige un tema al azar': 'a random theme is picked each time you open ThockType',
   'copia de seguridad': 'backup', 'copiado': 'copied', 'copiar mis ajustes': 'copy my settings', 'importar': 'import',
   '¿seguro? toca otra vez': 'sure? tap again', 'restablecer todo': 'reset everything', 'pega aquí tus ajustes copiados': 'paste your copied settings here',

@@ -334,7 +334,8 @@ nav { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
 .hdr-stats > * + *::before { content: '·'; position: absolute; left: -13px; top: 50%; transform: translateY(-50%); color: var(--text-3); } /* one separator style, no boxes */
 .hdr-stat { font: inherit; color: var(--text-2); padding: 0; min-height: 0; border: 0; background: none; }
 button.hdr-stat:hover { color: var(--text-1); background: none; }
-.hdr-stat.daily { color: var(--text-1); display: inline-flex; align-items: center; gap: 6px; }
+.daily-short { display: none; }
+.hdr-stat.daily { color: var(--text-1); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
 .hdr-stat.daily::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 2.4s ease-in-out infinite; } /* not done today */
 .hdr-stats .lv-chip { position: relative; display: inline-block; border: 0; padding: 0; background: none; color: var(--text-2); font-size: 12px; }
 .hdr-stats .lv-chip .lv-bar { position: absolute; left: 0; right: 0; bottom: -6px; } /* under the text, so "nv" lines up with the rest */
@@ -352,6 +353,8 @@ button.hdr-stat:hover { color: var(--text-1); background: none; }
   .hdr-nav button { padding: 4px 10px; }
   .hdr-stats { grid-area: stats; justify-self: end; }
   .hdr-stats > :not(.daily) { display: none; } /* level and streak are in the account menu */
+  .daily-full { display: none; } /* "challenge #12" doesn't fit between the logo and the buttons: just "#12" */
+  .daily-short { display: inline; }
   .hdr-actions { grid-area: actions; justify-self: end; padding-left: 0; border-left: 0; }
   main { gap: 20px; }
 }
@@ -1085,3 +1088,6 @@ button.on { animation: on-pop 260ms var(--spring); }
 .set-import { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; }
 .set-import textarea { flex: 1; min-width: 0; resize: vertical; font-family: var(--mono); font-size: 12px; }
 button.danger { border-color: var(--err); color: var(--err); }
+
+/* phones: raw and consistency share a row; characters and the mode card (a long text) get a full row each */
+@media (max-width: 700px) { .small > div:nth-child(n + 3) { grid-column: 1 / -1; } }

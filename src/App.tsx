@@ -733,7 +733,7 @@ export default function App() {
         <div className="hdr-right">
           <div className="hdr-stats">
             {!todayDaily && s.mode !== 'daily' && (
-              <button className="hdr-stat daily" onClick={() => restart({ mode: 'daily' })} title={t('el reto de hoy: el mismo texto para todos')}>{t('reto #{n}', { n: challengeNumber() })}</button>
+              <button className="hdr-stat daily" onClick={() => restart({ mode: 'daily' })} title={t('el reto de hoy: el mismo texto para todos')} aria-label={t('reto #{n}', { n: challengeNumber() })}><span className="daily-full">{t('reto #{n}', { n: challengeNumber() })}</span><span className="daily-short">#{challengeNumber()}</span></button>
             )}
             {history.length > 0 && <LevelChip xp={xp} onClick={() => { go('/'); setView('history') }} />}
             {days > 0 && <span className="hdr-stat" title={t('días seguidos practicando')}>{t('racha {n}d', { n: days })}</span>}
@@ -742,7 +742,7 @@ export default function App() {
             <button className="icon-btn" onClick={() => setPalette(true)} title={t(COARSE ? 'comandos' : 'comandos · ctrl k')} aria-label={t('paleta de comandos')}>
               <Icon d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4" />
             </button>
-            <button className="icon-btn" onClick={() => setSettingsOpen(true)} title={t('ajustes')} aria-label="ajustes">
+            <button className="icon-btn" onClick={() => setSettingsOpen(true)} title={t('ajustes')} aria-label={t('ajustes')}>
               <Icon d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4" />
             </button>
             <button className="icon-btn account-btn" onClick={e => { setAcctAnchor(e.currentTarget.getBoundingClientRect()); setAuth(session ? (auth === 'account' ? null : 'account') : 'login') }} title={session ? session.user.email : t('iniciar sesión')} aria-label={t(session ? 'tu cuenta' : 'iniciar sesión')}>
@@ -897,13 +897,13 @@ function StatusBar({ s, set, restart, edit, weak, today, sayChunk }: {
     <footer className="status fade" ref={bar}>
       {/* pairs: mode | length, language | extras, rules | interface */}
       <div className="status-row">
-      <div className="seg mode p1" aria-label="modo" data-pill>
+      <div className="seg mode p1" aria-label={t('modo')} data-pill>
         <span className="seg-pill" aria-hidden />
         {(Object.keys(MODES) as Mode[]).map(m => (
           <button key={m} className={m === s.mode ? 'on' : ''} onClick={() => restart({ mode: m })}>{t(m === 'quote' && isCode(tl(s)) ? 'bloque' : MODES[m])}</button>
         ))}
       </div>
-      <div className="seg p2" aria-label="duración" data-pill key={s.mode}>
+      <div className="seg p2" aria-label={t('duración')} data-pill key={s.mode}>
         <span className="seg-pill" aria-hidden />
         {s.mode === 'time' && DURATIONS.map(d => opt(d === s.duration, `${d}s`, () => restart({ duration: d })))}
         {s.mode === 'words' && COUNTS.map(c => opt(c === s.count, `${c}`, () => restart({ count: c })))}
@@ -926,7 +926,7 @@ function StatusBar({ s, set, restart, edit, weak, today, sayChunk }: {
           : <span className="note">{t('haz unos tests para detectar tus teclas débiles')}</span>)}
       </div>
       {s.mode !== 'custom' && (
-        <div className="seg p3" aria-label="idioma">
+        <div className="seg p3" aria-label={t('idioma')}>
           <span className="seg-label" aria-hidden>{t('idioma')}</span>
           <span className="pill-group" data-pill>
             <span className="seg-pill" aria-hidden />
@@ -954,7 +954,7 @@ function StatusBar({ s, set, restart, edit, weak, today, sayChunk }: {
       </div>
       <div className="status-row">
       {usesOpts(s.mode) && (
-        <div className="seg p4" aria-label="extras">
+        <div className="seg p4" aria-label={t('extras')}>
           <span className="seg-label" aria-hidden>{t('extras')}</span>
           {opt(s.punct, '@ puntuación', () => restart({ punct: !s.punct }), 'mayúsculas y puntuación')}
           {opt(s.numbers, '# números', () => restart({ numbers: !s.numbers }))}
@@ -962,13 +962,13 @@ function StatusBar({ s, set, restart, edit, weak, today, sayChunk }: {
         </div>
       )}
       {s.mode !== 'daily' && s.mode !== 'zen' && (
-        <div className="seg p5" aria-label="reglas">
+        <div className="seg p5" aria-label={t('reglas')}>
           <span className="seg-label" aria-hidden>{t('reglas')}</span>
           {(Object.keys(RULES) as (keyof Rules)[]).map(k =>
             opt(s.rules[k], RULES[k][0], () => restart({ rules: { ...s.rules, [k]: !s.rules[k] } }), RULES[k][1]))}
         </div>
       )}
-      <div className="seg prefs p6" aria-label="preferencias">
+      <div className="seg prefs p6" aria-label={t('preferencias')}>
           <span className="seg-label" aria-hidden>{t('interfaz')}</span>
         {opt(!s.save, 'práctica libre', () => set({ ...s, save: !s.save }), 'entrena sin guardar resultados')}
         {opt(s.sound, 'sonido', () => set({ ...s, sound: !s.sound }))}
