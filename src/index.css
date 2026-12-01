@@ -884,7 +884,7 @@ button.on { animation: on-pop 260ms var(--spring); }
 .set-tabs { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-md); background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
 .set-tabs button { flex: 1; min-height: 32px; }
 /* every tab is about as tall as the themes page, so switching doesn't make the panel jump */
-.set-page { display: flex; flex-direction: column; gap: 14px; min-height: 292px; animation: tab-in 260ms var(--ease) backwards; }
+.set-page { display: flex; flex-direction: column; gap: 14px; min-height: min(292px, 35vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; animation: tab-in 260ms var(--ease) backwards; } /* long tabs (34 themes) scroll inside the panel instead of being cut off */
 @keyframes tab-in { from { opacity: 0; transform: translateY(4px); } }
 .set-pair { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 .set-options { display: flex; flex-wrap: wrap; gap: 5px; }
