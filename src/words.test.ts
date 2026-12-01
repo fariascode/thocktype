@@ -82,3 +82,10 @@ for (const [lang, { code }] of Object.entries(codeBlocks)) {
   }
 }
 console.log('code blocks ok')
+
+// variety: no word repeats within 12, never 3 short words in a row (issue reported on reddit: "possible" twice, "if we do and")
+{
+  const ws = randomWords('en', 3000, { pool: 200 })
+  ws.forEach((w, i) => assert.ok(!ws.slice(Math.max(0, i - 12), i).includes(w), `"${w}" repeated within 12 words at ${i}`))
+  ws.forEach((_, i) => assert.ok(i < 2 || !ws.slice(i - 2, i + 1).every(x => x.length <= 3), `3 short words in a row at ${i}: ${ws.slice(i - 2, i + 1)}`))
+}

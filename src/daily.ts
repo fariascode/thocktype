@@ -22,7 +22,7 @@ function mulberry32(seed: number) {
 }
 
 export const dailyWords = (lang: Lang, day = dayKey(new Date())) =>
-  randomWords(lang, DAILY_WORDS, {}, mulberry32(hash(`thocktype|${day}|${lang}`)))
+  randomWords(lang, DAILY_WORDS, { vary: false }, mulberry32(hash(`thocktype|${day}|${lang}`)))
 
 export function challengeNumber(date = new Date()) {
   const a = Date.UTC(LAUNCH.getFullYear(), LAUNCH.getMonth(), LAUNCH.getDate())
