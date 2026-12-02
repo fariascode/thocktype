@@ -95,7 +95,7 @@ const DEFAULTS: Settings = {
   lang: browserLang(), mode: 'time', duration: 30, count: 25, punct: false, numbers: false, pool: 200, plain: false,
   custom: detectUiLang() === 'es' ? 'escribe aquí tu propio texto para practicar' : 'type your own text here to practice', theme: 'dark', size: 'm', font: 'cascadia', caret: 'line', lines: '3', width: 'normal', caretMotion: 'smooth', focus: false, progress: 'number', soundKind: 'thock', volume: 0.7, sound: false, live: true, ghost: true, drill: [],
   ghostSource: 'pb', ghostWpm: 80, liveAcc: false, liveBurst: false, keymap: 'off', ghostStyle: 'line', liveColor: 'dim',
-  highlight: 'letter', typedEffect: 'normal', tape: 'off', tapeMargin: '40', smoothScroll: true, graphZero: true, localFont: '', effects: true, flow: 'soft', rules: NO_RULES, save: true, tags: [], activeTags: [], codeLang: 'code', timeWarn: false, presets: [], uiLang: 'auto', themeShuffle: false, v: 2,
+  highlight: 'letter', typedEffect: 'normal', tape: 'off', tapeMargin: '40', smoothScroll: true, graphZero: true, localFont: '', effects: true, flow: 'off', rules: NO_RULES, save: true, tags: [], activeTags: [], codeLang: 'code', timeWarn: false, presets: [], uiLang: 'auto', themeShuffle: false, v: 3,
 }
 const SKEY = 'thocktype.settings'
 // one-time hints, remembered per device
@@ -106,7 +106,9 @@ const markHint = (k: string) => { try { localStorage.setItem('thocktype.hint.' +
 function normalize(saved: Partial<Settings> & { v?: number }): Settings {
   // v1 saved JetBrains Mono as the default, not as a choice: move those to the new signature font
   if ((saved.v ?? 1) < 2 && saved.font === 'jetbrains') saved.font = 'cascadia'
-  return { ...DEFAULTS, ...saved, rules: { ...NO_RULES, ...saved.rules }, presets: Array.isArray(saved.presets) ? saved.presets : [], v: 2 }
+  // v2 saved flow mode as "light" for a few hours when it shipped on by default; it is opt-in now, so those copies go back to off
+  if ((saved.v ?? 1) < 3) saved.flow = 'off'
+  return { ...DEFAULTS, ...saved, rules: { ...NO_RULES, ...saved.rules }, presets: Array.isArray(saved.presets) ? saved.presets : [], v: 3 }
 }
 function loadSettings(): Settings {
   try { return normalize(JSON.parse(localStorage.getItem(SKEY) || '{}')) } catch { return DEFAULTS }
