@@ -9,7 +9,7 @@ import { APP_URL } from './config'
 import type { Profile } from './profile'
 
 const SYNC: Record<string, string> = {
-  syncing: 'sincronizando…', ok: 'guardado en la nube', error: 'sin conexión: se subirá después', idle: '',
+  syncing: 'sincronizando…', ok: 'guardado en la nube', error: 'algo no se pudo sincronizar', idle: '',
 }
 const I = {
   edit: 'M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4',
@@ -22,12 +22,12 @@ const I = {
 
 type Stats = { level: number; title: string; progress: number; tests: number; best: number; streak: number }
 type Props = {
-  session: Session; me: Profile | null; syncState: string; anchor: DOMRect | null; stats: Stats
+  session: Session; me: Profile | null; syncState: string; syncIssue?: string; anchor: DOMRect | null; stats: Stats
   onClose: () => void; onEdit: () => void; onOpenProfile: (u: string) => void; onHistory: () => void; onSettings: () => void
 }
 
 // Dropdown under your avatar: who you are, how you're doing, and shortcuts. Closes on outside click or Esc.
-export default function AccountMenu({ session, me, syncState, anchor, stats, onClose, onEdit, onOpenProfile, onHistory, onSettings }: Props) {
+export default function AccountMenu({ session, me, syncState, syncIssue, anchor, stats, onClose, onEdit, onOpenProfile, onHistory, onSettings }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const [copied, setCopied] = useState(false)
   useEffect(() => {
@@ -67,7 +67,7 @@ export default function AccountMenu({ session, me, syncState, anchor, stats, onC
         <div><small>{t('racha')}</small><b>{stats.streak}</b><span>{t('días')}</span></div>
       </div>
 
-      {SYNC[syncState] && <div className={`acct-sync ${syncState}`} role="status"><span className="dot" />{t(SYNC[syncState])}</div>}
+      {SYNC[syncState] && <div className={`acct-sync ${syncState}`} role="status"><span className="dot" />{t(SYNC[syncState])}{syncState === 'error' && syncIssue && <small className="acct-sync-why">{t('motivo')}: {syncIssue}</small>}</div>}
 
       <div className="acct-items">
         <button role="menuitem" onClick={go(onEdit)}><Icon d={I.edit} />{t(me?.username ? 'editar perfil' : 'crear mi perfil')}</button>

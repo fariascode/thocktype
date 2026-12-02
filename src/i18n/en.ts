@@ -216,5 +216,6 @@ const en: Record<string, string> = {
   'medianoche': 'midnight', 'bosque': 'forest', 'neón': 'neon', 'café': 'coffee', 'arena': 'sand', 'menta': 'mint',
   // friends board
   'ninguno de tus amigos tiene un resultado en este ranking todavía.': 'none of your friends has a result on this board yet.', 'buscar amigos': 'find friends',
+  'motivo': 'reason', 'algo no se pudo sincronizar': "something couldn't sync",
 }
 export default en

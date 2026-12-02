@@ -1091,3 +1091,7 @@ button.danger { border-color: var(--err); color: var(--err); }
 
 /* phones: raw and consistency share a row; characters and the mode card (a long text) get a full row each */
 @media (max-width: 700px) { .small > div:nth-child(n + 3) { grid-column: 1 / -1; } }
+
+/* why the last sync failed: small, selectable text under the status, so it can be copied into a bug report */
+.acct-sync { flex-wrap: wrap; }
+.acct-sync-why { flex-basis: 100%; margin-top: 4px; font-size: 11px; opacity: .8; overflow-wrap: anywhere; user-select: text; }
