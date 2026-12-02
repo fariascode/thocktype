@@ -76,7 +76,7 @@ Ajustes ⚙ en siete pestañas, con **buscador** (escribe "cinta" o "pitido" y t
 
 | Pestaña | Opciones |
 |---|---|
-| **tema** | 34 temas, todos con contraste WCAG verificado por pruebas automáticas, como tarjetas pintadas con sus propios colores (pasa el mouse por una para verla en toda la página):<br>• *sistema*, que sigue el modo claro u oscuro de tu dispositivo<br>• 5 monocromáticos<br>• 12 propios: lila, lavanda, sakura, matcha, ámbar, océano, medianoche, bosque, neón, café, arena y menta<br>• Catppuccin (Mocha y Latte), Rosé Pine, Nord, Gruvbox, Tokyo Night, Everforest, Dracula, Monokai, Solarized, One Dark, Ayu, Kanagawa, Night Owl y GitHub Dark<br>• 🎲 *sorpréndeme*, o un tema distinto en cada visita |
+| **tema** | 36 temas, todos con contraste WCAG verificado por pruebas automáticas, como tarjetas pintadas con sus propios colores (pasa el mouse por una para verla en toda la página):<br>• *sistema*, que sigue el modo claro u oscuro de tu dispositivo<br>• 5 monocromáticos<br>• 3 con efectos animados: **RGB** (el acento recorre el arcoíris), **neón** (texto y cursor que brillan) y **aurora** (luces suaves que se mueven al fondo). Se apagan con el ajuste "efectos animados" o si tu sistema pide reducir movimiento<br>• 11 propios: lila, lavanda, sakura, matcha, ámbar, océano, medianoche, bosque, café, arena y menta<br>• Catppuccin (Mocha y Latte), Rosé Pine, Nord, Gruvbox, Tokyo Night, Everforest, Dracula, Monokai, Solarized, One Dark, Ayu, Kanagawa, Night Owl y GitHub Dark<br>• 🎲 *sorpréndeme*, o un tema distinto en cada visita |
 | **texto** | 10 fuentes (Cascadia Code es la insignia) o una **fuente instalada** en tu equipo. Además: tamaño, 2 a 4 líneas visibles y ancho |
 | **cursor** | Estilo (línea, bloque, subrayado o contorno), movimiento (suave, rápido o instantáneo) y fantasma con su propio estilo |
 | **vista** | **Modo cinta** (una sola línea que se desliza), resaltar la letra o la palabra, palabras escritas normales, atenuadas u ocultas, **teclado en pantalla** que marca la siguiente tecla o reacciona a lo que presionas, y cambio de línea suave |
@@ -124,7 +124,7 @@ Requiere Node 22.18 o superior: las pruebas corren los `.ts` directamente con No
 ```bash
 npm install
 npm run dev     # http://localhost:5280
-npm run check   # pruebas: cálculos, sincronización, niveles, rankings, traducciones y contraste de los 34 temas
+npm run check   # pruebas: cálculos, sincronización, niveles, rankings, traducciones y contraste de los 36 temas (incluyendo cada color del ciclo RGB)
 npm run lint
 npm run build
 ```

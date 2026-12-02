@@ -26,5 +26,15 @@ for (const [name, t] of Object.entries(themes)) {
   need(name, 'caret/accent', accent, t.bg, 3)           // UI component contrast
   need(name, 'mistyped letter', t.bg, err, 4.5)         // letter drawn in bg color on the error color
 }
+// RGB cycles its accent through hsl(hue 90% 64%): check the whole wheel against the theme's background
+const hsl = css.match(/--accent: hsl\(var\(--hue\) (\d+)% (\d+)%\)/)
+assert.ok(hsl, 'rgb accent rule not found')
+const [sat, light] = [Number(hsl[1]) / 100, Number(hsl[2]) / 100]
+const toHex = (h: number) => {
+  const a = sat * Math.min(light, 1 - light), f = (n: number) => { const k = (n + h / 30) % 12; return light - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)) }
+  return '#' + [f(0), f(8), f(4)].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('')
+}
+for (let h = 0; h < 360; h += 5) need('rgb', `accent at hue ${h}`, toHex(h), themes.rgb.bg, 3)
+
 assert.deepEqual(problems, [], problems.join('\n'))
 console.log(`themes ok (${Object.keys(themes).length} checked)`)

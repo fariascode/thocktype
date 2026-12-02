@@ -4,7 +4,7 @@ import { useLayoutMotion } from './motion'
 import { copyText } from './share'
 import {
   CARETS, CARET_MOTION, FONTS, FONT_FAMILY, GHOST_SOURCES, HIGHLIGHTS, KEYMAPS, LINES, LIVE_COLORS, MONO_THEMES, PROGRESS, SIZES,
-  ORIGINAL_THEMES, SOUNDS, TAPE, TAPE_MARGINS, TYPED_EFFECTS, WIDTHS, THEMES, loadFont, resolveTheme,
+  EFFECT_THEMES, ORIGINAL_THEMES, SOUNDS, TAPE, TAPE_MARGINS, TYPED_EFFECTS, WIDTHS, THEMES, loadFont, resolveTheme,
   type Appearance, type Font, type GhostSource, type Keymap, type Progress, type SoundKind, type Theme,
 } from './appearance'
 
@@ -29,6 +29,7 @@ const INDEX: [Tab, string, string][] = [
   ['tema', 'monocromáticos', 'tema sistema automático claro oscuro carbón papel tinta contraste blanco negro'],
   ['tema', 'originales', 'tema colores lila lavanda sakura matcha ámbar océano medianoche bosque neón café arena menta'],
   ['tema', 'populares', 'tema colores catppuccin latte rosé pine nord gruvbox tokyo night everforest dracula monokai solarized one dark ayu kanagawa night owl github'],
+  ['tema', 'con efectos', 'tema rgb neón neon aurora brillo luz animado efectos arcoíris gamer'],
   ['tema', 'tema al azar', 'aleatorio dado sorpresa cada visita cambiar'],
   ['texto', 'fuente', 'tipografía letra cascadia jetbrains plex space fira source geist roboto ubuntu inconsolata local instalada'],
   ['texto', 'tamaño del texto', 'letra grande chico enorme zoom'],
@@ -64,7 +65,7 @@ const search = (q: string) => {
 const TABS = { tema: 'tema', texto: 'texto', cursor: 'cursor', vista: 'vista', vivo: 'en vivo', sonido: 'sonido', perfiles: 'perfiles' } as const
 type Tab = keyof typeof TABS
 const ALL_THEMES = Object.keys(THEMES) as Theme[]
-const POPULAR_THEMES = ALL_THEMES.filter(th => !(MONO_THEMES as readonly Theme[]).includes(th) && !(ORIGINAL_THEMES as readonly Theme[]).includes(th))
+const POPULAR_THEMES = ALL_THEMES.filter(th => !(MONO_THEMES as readonly Theme[]).includes(th) && !(ORIGINAL_THEMES as readonly Theme[]).includes(th) && !(EFFECT_THEMES as readonly Theme[]).includes(th))
 let lastTab: Tab = 'tema' // reopening the panel returns to the tab you were on
 // eslint-disable-next-line react-refresh/only-export-components -- a plain setter, fast refresh doesn't need to track it
 export const openOnTab = (to: Tab) => { lastTab = to } // e.g. the theme name in the footer opens the theme tab
@@ -187,7 +188,10 @@ export default function SettingsPanel({ a, onChange, onClose, onPreviewSound, pr
                 {flag('themeShuffle', 'distinto en cada visita', 'al abrir ThockType se elige un tema al azar')}
               </div>
             </section>
-            {([['monocromáticos', MONO_THEMES], ['originales', ORIGINAL_THEMES], ['populares', POPULAR_THEMES]] as const).map(([label, list]) => (
+            <section><small>{t('efectos')}</small>
+              <div className="set-options">{flag('effects', 'efectos animados', 'brillos y colores en movimiento en los temas con efectos (RGB, neón y aurora)')}</div>
+            </section>
+            {([['monocromáticos', MONO_THEMES], ['con efectos', EFFECT_THEMES], ['originales', ORIGINAL_THEMES], ['populares', POPULAR_THEMES]] as const).map(([label, list]) => (
               <section key={label}><small>{t(label)} · {list.length}</small>
                 <div className="theme-grid" role="radiogroup" aria-label={t(label)}>{list.map(th => themeCard(th as Theme))}</div>
               </section>

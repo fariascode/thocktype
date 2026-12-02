@@ -222,5 +222,8 @@ const en: Record<string, string> = {
   'hacer un test de {n} s': 'take a {n} s test',
   'no se pudo cargar el ranking de amigos. Inténtalo más tarde.': "couldn't load the friends leaderboard. Try again later.",
   'este test no cuenta para el ranking: solo cuentan los de tiempo (15, 30 o 60 s) sin puntuación, números, reglas ni «sin acentos»': "this test doesn't count for the leaderboard: only timed tests (15, 30 or 60 s) without punctuation, numbers, rules or «no accents» do",
+  // effect themes
+  'con efectos': 'with effects', 'efectos': 'effects', 'efectos animados': 'animated effects', 'RGB': 'RGB', 'aurora': 'aurora',
+  'brillos y colores en movimiento en los temas con efectos (RGB, neón y aurora)': 'glow and moving colors in the effect themes (RGB, neon and aurora)',
 }
 export default en

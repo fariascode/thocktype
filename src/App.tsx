@@ -63,7 +63,7 @@ type Settings = {
   caretMotion: CaretMotion; focus: boolean; progress: Progress; soundKind: SoundKind; volume: number; sound: boolean; live: boolean; ghost: boolean
   ghostSource: GhostSource; ghostWpm: number; liveAcc: boolean; liveBurst: boolean; keymap: KeymapMode
   ghostStyle: Caret; liveColor: Appearance['liveColor']; highlight: Appearance['highlight']; typedEffect: Appearance['typedEffect']
-  tape: Appearance['tape']; tapeMargin: Appearance['tapeMargin']; smoothScroll: boolean; graphZero: boolean; localFont: string
+  tape: Appearance['tape']; tapeMargin: Appearance['tapeMargin']; smoothScroll: boolean; graphZero: boolean; localFont: string; effects: boolean
   drill: string[] // coach letter pairs to practice; empty = practice weak keys
   rules: Rules
   save: boolean // false = "práctica libre": results are not recorded
@@ -94,7 +94,7 @@ const DEFAULTS: Settings = {
   lang: browserLang(), mode: 'time', duration: 30, count: 25, punct: false, numbers: false, pool: 200, plain: false,
   custom: detectUiLang() === 'es' ? 'escribe aquí tu propio texto para practicar' : 'type your own text here to practice', theme: 'dark', size: 'm', font: 'cascadia', caret: 'line', lines: '3', width: 'normal', caretMotion: 'smooth', focus: false, progress: 'number', soundKind: 'thock', volume: 0.7, sound: false, live: true, ghost: true, drill: [],
   ghostSource: 'pb', ghostWpm: 80, liveAcc: false, liveBurst: false, keymap: 'off', ghostStyle: 'line', liveColor: 'dim',
-  highlight: 'letter', typedEffect: 'normal', tape: 'off', tapeMargin: '40', smoothScroll: true, graphZero: true, localFont: '', rules: NO_RULES, save: true, tags: [], activeTags: [], codeLang: 'code', timeWarn: false, presets: [], uiLang: 'auto', themeShuffle: false, v: 2,
+  highlight: 'letter', typedEffect: 'normal', tape: 'off', tapeMargin: '40', smoothScroll: true, graphZero: true, localFont: '', effects: true, rules: NO_RULES, save: true, tags: [], activeTags: [], codeLang: 'code', timeWarn: false, presets: [], uiLang: 'auto', themeShuffle: false, v: 2,
 }
 const SKEY = 'thocktype.settings'
 // one-time hints, remembered per device
