@@ -29,7 +29,7 @@ const INDEX: [Tab, string, string][] = [
   ['tema', 'monocromáticos', 'tema sistema automático claro oscuro carbón papel tinta contraste blanco negro'],
   ['tema', 'originales', 'tema colores lila lavanda sakura matcha ámbar océano medianoche bosque neón café arena menta'],
   ['tema', 'populares', 'tema colores catppuccin latte rosé pine nord gruvbox tokyo night everforest dracula monokai solarized one dark ayu kanagawa night owl github'],
-  ['tema', 'con efectos', 'tema rgb neón neon aurora brillo luz animado efectos arcoíris gamer'],
+  ['tema', 'con efectos', 'tema rgb neón neon aurora synthwave matrix cristal glass brillo luz animado efectos arcoíris gamer retro lluvia'],
   ['tema', 'tema al azar', 'aleatorio dado sorpresa cada visita cambiar'],
   ['texto', 'fuente', 'tipografía letra cascadia jetbrains plex space fira source geist roboto ubuntu inconsolata local instalada'],
   ['texto', 'tamaño del texto', 'letra grande chico enorme zoom'],
@@ -189,7 +189,7 @@ export default function SettingsPanel({ a, onChange, onClose, onPreviewSound, pr
               </div>
             </section>
             <section><small>{t('efectos')}</small>
-              <div className="set-options">{flag('effects', 'efectos animados', 'brillos y colores en movimiento en los temas con efectos (RGB, neón y aurora)')}</div>
+              <div className="set-options">{flag('effects', 'efectos animados', 'brillos, luces y colores en movimiento en los temas con efectos')}</div>
             </section>
             {([['monocromáticos', MONO_THEMES], ['con efectos', EFFECT_THEMES], ['originales', ORIGINAL_THEMES], ['populares', POPULAR_THEMES]] as const).map(([label, list]) => (
               <section key={label}><small>{t(label)} · {list.length}</small>
