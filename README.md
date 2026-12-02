@@ -53,6 +53,7 @@ Type fast, type clean, and find out what's slowing you down.
 - **Configurable ghost:** it can race at your record, your last-10 average, your best of the last 24 h, your previous test or a fixed speed. While you type you see *▲ 12 letters* when ahead or *▼ 5* when behind.
 - **Word by word and replay:** after the test you see the speed and errors of each word (slow ones underlined) and what you actually typed. You can **replay your test** at 1× or 2× with your record running alongside, and practice your slowest words in one click.
 - **Live stats:** wpm, accuracy and **burst** (the speed of your last word), each optional.
+- **Flow mode:** the glow around the typing area rises while you type clean and steady, drops hard if you slip and fades if you pause. Three levels (off, light, strong), and the result screen shows your best flow.
 - **Free practice:** one button to train without the test counting toward your history, records or level.
 
 ### Progress
@@ -76,7 +77,7 @@ Settings ⚙ in seven tabs, with **search** (type "tape" or "beep" and it takes 
 
 | Tab | Options |
 |---|---|
-| **theme** | 39 themes, all with WCAG contrast checked by automated tests, shown as cards painted in their own colors (hover one to preview it on the whole page):<br>• *system*, which follows your device's light or dark mode<br>• 5 monochrome themes<br>• 6 with animated effects: **RGB** (the accent cycles through the rainbow), **neon** (glowing text and caret), **aurora** (soft lights drifting behind the page), **synthwave** (a retro grid horizon), **matrix** (falling green characters) and **glass** (frosted translucent panels). They switch off with the "animated effects" setting or when your system asks for reduced motion<br>• 11 of our own: lilac, lavender, sakura, matcha, amber, ocean, midnight, forest, coffee, sand and mint<br>• Catppuccin (Mocha and Latte), Rosé Pine, Nord, Gruvbox, Tokyo Night, Everforest, Dracula, Monokai, Solarized, One Dark, Ayu, Kanagawa, Night Owl and GitHub Dark<br>• 🎲 *surprise me*, or a new theme on every visit |
+| **theme** | 41 themes, all with WCAG contrast checked by automated tests, shown as cards painted in their own colors (hover one to preview it on the whole page):<br>• *system*, which follows your device's light or dark mode<br>• 5 monochrome themes<br>• 8 with animated effects (**sakura** with falling petals and **liquid glass** with a highlight that follows your pointer, besides): **RGB** (the accent cycles through the rainbow), **neon** (glowing text and caret), **aurora** (soft lights drifting behind the page), **synthwave** (a retro grid horizon), **matrix** (falling green characters) and **glass** (frosted translucent panels). They switch off with the "animated effects" setting or when your system asks for reduced motion<br>• 11 of our own: lilac, lavender, sakura, matcha, amber, ocean, midnight, forest, coffee, sand and mint<br>• Catppuccin (Mocha and Latte), Rosé Pine, Nord, Gruvbox, Tokyo Night, Everforest, Dracula, Monokai, Solarized, One Dark, Ayu, Kanagawa, Night Owl and GitHub Dark<br>• 🎲 *surprise me*, or a new theme on every visit |
 | **text** | 10 fonts (Cascadia Code is the signature one) or a **font installed** on your computer. Also: size, 2 to 4 visible lines and width |
 | **caret** | Style (line, block, underline or outline), motion (smooth, fast or instant) and a ghost with its own style |
 | **view** | **Tape mode** (a single sliding line), highlight the letter or the word, typed words normal, dimmed or hidden, an **on-screen keyboard** that marks the next key or reacts to what you press, and smooth line changes |
@@ -124,7 +125,7 @@ Needs Node 22.18 or newer: the tests run the `.ts` files directly with Node.
 ```bash
 npm install
 npm run dev     # http://localhost:5280
-npm run check   # tests: calculations, sync, levels, leaderboards, translations and contrast of all 39 themes (every color of the RGB cycle included)
+npm run check   # tests: calculations, sync, levels, leaderboards, translations and contrast of all 41 themes (every color of the RGB cycle included)
 npm run lint
 npm run build
 ```
