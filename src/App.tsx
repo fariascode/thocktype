@@ -44,6 +44,7 @@ import { GHOST_SOURCES, KEYMAPS, THEMES, applyAppearance, isLight, type Appearan
 import SettingsPanel, { openOnTab } from './SettingsPanel'
 import SiteFooter from './SiteFooter'
 import { parseSettings } from './settingsIO'
+import { flowDrain, flowKey, newFlow, type Flow } from './flow'
 import Ring from './Ring'
 import { challengeNumber, dailyWords, grid, loadDaily, officialFor, saveOfficial, type DailyEntry } from './daily'
 import { addBigram, loadBigrams, mergeBigrams, saveBigrams, type Bigrams } from './coach'
@@ -63,7 +64,7 @@ type Settings = {
   caretMotion: CaretMotion; focus: boolean; progress: Progress; soundKind: SoundKind; volume: number; sound: boolean; live: boolean; ghost: boolean
   ghostSource: GhostSource; ghostWpm: number; liveAcc: boolean; liveBurst: boolean; keymap: KeymapMode
   ghostStyle: Caret; liveColor: Appearance['liveColor']; highlight: Appearance['highlight']; typedEffect: Appearance['typedEffect']
-  tape: Appearance['tape']; tapeMargin: Appearance['tapeMargin']; smoothScroll: boolean; graphZero: boolean; localFont: string; effects: boolean
+  tape: Appearance['tape']; tapeMargin: Appearance['tapeMargin']; smoothScroll: boolean; graphZero: boolean; localFont: string; effects: boolean; flow: Appearance['flow']
   drill: string[] // coach letter pairs to practice; empty = practice weak keys
   rules: Rules
   save: boolean // false = "práctica libre": results are not recorded
@@ -94,7 +95,7 @@ const DEFAULTS: Settings = {
   lang: browserLang(), mode: 'time', duration: 30, count: 25, punct: false, numbers: false, pool: 200, plain: false,
   custom: detectUiLang() === 'es' ? 'escribe aquí tu propio texto para practicar' : 'type your own text here to practice', theme: 'dark', size: 'm', font: 'cascadia', caret: 'line', lines: '3', width: 'normal', caretMotion: 'smooth', focus: false, progress: 'number', soundKind: 'thock', volume: 0.7, sound: false, live: true, ghost: true, drill: [],
   ghostSource: 'pb', ghostWpm: 80, liveAcc: false, liveBurst: false, keymap: 'off', ghostStyle: 'line', liveColor: 'dim',
-  highlight: 'letter', typedEffect: 'normal', tape: 'off', tapeMargin: '40', smoothScroll: true, graphZero: true, localFont: '', effects: true, rules: NO_RULES, save: true, tags: [], activeTags: [], codeLang: 'code', timeWarn: false, presets: [], uiLang: 'auto', themeShuffle: false, v: 2,
+  highlight: 'letter', typedEffect: 'normal', tape: 'off', tapeMargin: '40', smoothScroll: true, graphZero: true, localFont: '', effects: true, flow: 'soft', rules: NO_RULES, save: true, tags: [], activeTags: [], codeLang: 'code', timeWarn: false, presets: [], uiLang: 'auto', themeShuffle: false, v: 2,
 }
 const SKEY = 'thocktype.settings'
 // one-time hints, remembered per device
@@ -175,6 +176,7 @@ type FullResult = Result & {
   daily?: { n: number; official: boolean; entry: DailyEntry } // set for the daily challenge
   failed?: number // sudden death: index of the word where the test was lost
   xpBefore?: number // account xp before this test (unset when the test didn't count)
+  flowPeak?: number // best flow of the test, in % (unset when flow mode is off)
   unsaved?: boolean // free practice: shown but not recorded
   vs?: { name?: string; wpm: number; acc: number } // duel: the challenger's result
   log: LogEntry[]; targets: string[] // for the word-by-word analysis and the replay
@@ -366,8 +368,24 @@ export default function App() {
   td.current.typed = typed
   td.current.words = words
 
+  // flow mode: the value lives in a ref and is painted straight into two CSS variables (the aura and the caret), in 2% steps,
+  // so a keystroke never re-renders React and only two elements restyle
+  const flow = useRef<Flow>(newFlow())
+  const aura = useRef<HTMLDivElement>(null)
+  const painted = useRef(-1)
+  const paintFlow = useCallback((v: number) => {
+    const q = Math.round(v * 50) / 50
+    if (q === painted.current) return
+    painted.current = q
+    const a = aura.current
+    if (!a) return
+    a.style.setProperty('--flow', String(q))
+    a.parentElement?.querySelector<HTMLElement>('.caret')?.style.setProperty('--flow', String(q))
+    a.toggleAttribute('data-hot', q >= 0.85)
+  }, [])
   const restart = useCallback((next: Partial<Settings> = {}) => {
     const ns = { ...s, ...next }
+    flow.current = newFlow(); paintFlow(0)
     setS(ns)
     if (Object.keys(next).length) { duelRef.current = null; setDuel(null) } // changing an option leaves the duel
     setTest(duelRef.current ? { words: duelRef.current.words } : buildTest(ns, keyStats))
@@ -381,7 +399,7 @@ export default function App() {
     go('/')
     setEditing(false)
     td.current = { ...td.current, ...fresh() }
-  }, [s, keyStats, go])
+  }, [s, keyStats, go, paintFlow])
 
   // opened from a duel link: switch to the challenger's mode and words, then clean the address bar
   useEffect(() => {
@@ -426,8 +444,10 @@ export default function App() {
       ...(s.activeTags.length ? { tags: s.activeTags.filter(t => s.tags.includes(t)) } : {}),
     }
     if (!done.length) { setPhase('idle'); return } // nothing typed (zen): don't record
+    const flowPeak = s.flow !== 'off' ? Math.round(flow.current.peak * 100) : undefined
+    flow.current = newFlow(); paintFlow(0)
     if (failed !== undefined || !s.save) { // sudden death or free practice: show the result, keep it out of history and records
-      setResult({ ...r, vs: duel ? { name: duel.name, wpm: duel.wpm, acc: duel.acc } : undefined, log, targets: zen ? [] : words, samples, chars: charStats(targets, done), hits, errs, prevPb: pb, by: test.by, bigrams, failed, unsaved: !s.save })
+      setResult({ ...r, flowPeak, vs: duel ? { name: duel.name, wpm: duel.wpm, acc: duel.acc } : undefined, log, targets: zen ? [] : words, samples, chars: charStats(targets, done), hits, errs, prevPb: pb, by: test.by, bigrams, failed, unsaved: !s.save })
       setPhase('done')
       return
     }
@@ -449,9 +469,9 @@ export default function App() {
       dailyInfo = { n: challengeNumber(), official: !prev, entry }
     }
     if (s.sound && r.wpm > pb) chime()
-    setResult({ ...r, vs: duel ? { name: duel.name, wpm: duel.wpm, acc: duel.acc } : undefined, log, targets: zen ? [] : words, samples, chars: charStats(targets, done), hits, errs, prevPb: pb, by: test.by, bigrams, daily: dailyInfo, xpBefore: totalXp(history) })
+    setResult({ ...r, flowPeak, vs: duel ? { name: duel.name, wpm: duel.wpm, acc: duel.acc } : undefined, log, targets: zen ? [] : words, samples, chars: charStats(targets, done), hits, errs, prevPb: pb, by: test.by, bigrams, daily: dailyInfo, xpBefore: totalXp(history) })
     setPhase('done')
-  }, [s, pb, words, zen, test.by, keyStats, daily, uid, applySync, history, duel, welcome])
+  }, [s, pb, words, zen, test.by, keyStats, daily, uid, applySync, history, duel, welcome, paintFlow])
 
   // 1s tick: sample speed, count the clock
   useEffect(() => {
@@ -499,10 +519,12 @@ export default function App() {
       const target = zen ? undefined : words[i]
       if (!zen && target === undefined) return // empty custom text
       const rules = activeRules(s)
+      const bumpFlow = (k: 'ok' | 'err' | 'back') => { if (s.flow === 'off') return; flow.current = flowKey(flow.current, performance.now(), k); paintFlow(flow.current.v) }
 
       if (e.key === 'Backspace') {
         e.preventDefault()
         if (rules.noBack) return
+        bumpFlow('back')
         if (cur === '' && i > 0 && (zen || typed[i - 1] !== words[i - 1])) type(typed.slice(0, -1)) // back into a wrong word
         else type([...typed.slice(0, i), e.ctrlKey ? '' : cur.slice(0, -1)])
         return
@@ -518,6 +540,7 @@ export default function App() {
         c.keys++; c.secKeys++
         const ok = zen || cur === target
         if (!ok && rules.sudden) { finish(typed, i); return }
+        bumpFlow(ok ? 'ok' : 'err')
         if (ok) c.good++
         c.lastAt = performance.now()
         if (c.wordStart) setBurst(Math.round(wpm(cur.length, (c.lastAt - c.wordStart) / 1000)))
@@ -531,6 +554,7 @@ export default function App() {
       c.keys++; c.secKeys++
       const expected = target?.[cur.length]
       const ok = zen || expected === e.key
+      bumpFlow(ok ? 'ok' : 'err')
       if (ok) c.good++
       if (expected) {
         const k = expected.toLowerCase()
@@ -555,7 +579,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [typed, words, test, phase, view, editing, palette, auth, settingsOpen, tagsOpen, profileName, onBoard, onFriends, dictation, sayChunk, s, zen, finite, restart, finish])
+  }, [typed, words, test, phase, view, editing, palette, auth, settingsOpen, tagsOpen, profileName, onBoard, onFriends, dictation, sayChunk, s, zen, finite, restart, finish, paintFlow])
 
   // touch keyboards: a hidden input whose changes are replayed as keydown events,
   // so phones go through exactly the same typing logic as physical keyboards
@@ -653,6 +677,13 @@ export default function App() {
     raf = requestAnimationFrame(loop)
     return () => cancelAnimationFrame(raf)
   }, [phase, pace, duel])
+
+  // flow drains while you pause: a light timer, only while a test is running
+  useEffect(() => {
+    if (phase !== 'running' || s.flow === 'off') return
+    const id = setInterval(() => { flow.current = flowDrain(flow.current, performance.now()); paintFlow(flow.current.v) }, 150)
+    return () => clearInterval(id)
+  }, [phase, s.flow, paintFlow])
 
   const commands = (): Command[] => {
     const cmds: Command[] = []
@@ -813,6 +844,7 @@ export default function App() {
             <div className="progress-bar" aria-hidden><span style={{ transform: `scaleX(${phase === 'running' ? done01 : 0})`, transitionDuration: s.mode === 'time' ? '1s' : '300ms' }} /></div>
           )}
           <div className="typing">
+          {s.flow !== 'off' && <div className="flow-aura" ref={aura} aria-hidden />}
           {COARSE && (
             <>
               <input ref={touch} className="touch-input" defaultValue=" " aria-label={t('escribe aquí')}
@@ -1035,6 +1067,7 @@ function ResultView({ r, theme, myName, signup, onNext, onDrill, onDrillWords, r
         <div><small>{t('consistencia')}</small>{r.cons}%</div>
         <div title={t('correctos / incorrectos / extra / faltantes')}><small>{t('caracteres')}</small>{r.chars.correct}/{r.chars.incorrect}/{r.chars.extra}/{r.chars.missed}</div>
         <div><small>{t('modo')}</small>{modeName}{r.punct ? ' @' : ''}{r.numbers ? ' #' : ''}{r.rules?.length ? ` · ${r.rules.map(k => t(RULES[k as keyof Rules][0])).join(', ')}` : ''}{r.tags?.length ? ` · ${r.tags.map(t => '#' + t).join(' ')}` : ''}</div>
+        {r.flowPeak ? <div title={t('tu mejor momento de flow en este test')}><small>flow</small>{r.flowPeak}%</div> : null}
       </div>
       {!countsForRanking(r) && r.mode !== 'daily' && r.failed === undefined && !r.unsaved && (
         <p className="hint rk-sub">{t('este test no cuenta para el ranking: solo cuentan los de tiempo (15, 30 o 60 s) sin puntuación, números, reglas ni «sin acentos»')}</p>

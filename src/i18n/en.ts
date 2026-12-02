@@ -225,5 +225,9 @@ const en: Record<string, string> = {
   // effect themes
   'con efectos': 'with effects', 'efectos': 'effects', 'efectos animados': 'animated effects', 'RGB': 'RGB', 'aurora': 'aurora',
   'brillos, luces y colores en movimiento en los temas con efectos': 'glow, lights and moving colors in the effect themes', 'synthwave': 'synthwave', 'matrix': 'matrix', 'cristal': 'glass',
+  // flow mode and new effect themes
+  'modo flow': 'flow mode', 'ligero': 'light', 'intenso': 'strong', 'flow': 'flow',
+  'el brillo de la zona de escritura sube cuando escribes limpio y seguido, y baja si fallas o te detienes': 'the glow around the typing area rises while you type clean and steady, and drops if you slip or pause',
+  'tu mejor momento de flow en este test': 'your best flow of this test', 'liquid glass': 'liquid glass',
 }
 export default en

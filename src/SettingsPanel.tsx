@@ -4,7 +4,7 @@ import { useLayoutMotion } from './motion'
 import { copyText } from './share'
 import {
   CARETS, CARET_MOTION, FONTS, FONT_FAMILY, GHOST_SOURCES, HIGHLIGHTS, KEYMAPS, LINES, LIVE_COLORS, MONO_THEMES, PROGRESS, SIZES,
-  EFFECT_THEMES, ORIGINAL_THEMES, SOUNDS, TAPE, TAPE_MARGINS, TYPED_EFFECTS, WIDTHS, THEMES, loadFont, resolveTheme,
+  EFFECT_THEMES, FLOW, ORIGINAL_THEMES, SOUNDS, TAPE, TAPE_MARGINS, TYPED_EFFECTS, WIDTHS, THEMES, loadFont, resolveTheme,
   type Appearance, type Font, type GhostSource, type Keymap, type Progress, type SoundKind, type Theme,
 } from './appearance'
 
@@ -43,6 +43,7 @@ const INDEX: [Tab, string, string][] = [
   ['vista', 'palabras escritas', 'atenuar ocultar efecto typed'],
   ['vista', 'teclado en pantalla', 'keymap teclas siguiente reacción'],
   ['vista', 'movimiento', 'cambio de línea suave scroll animación'],
+  ['vivo', 'modo flow', 'flow zona ritmo brillo racha concentración aura'],
   ['vivo', 'progreso del test', 'tiempo contador barra número oculto'],
   ['vivo', 'mostrar mientras escribes', 'wpm velocidad precisión ráfaga burst en vivo'],
   ['vivo', 'color de los números', 'tenue normal acento'],
@@ -239,6 +240,7 @@ export default function SettingsPanel({ a, onChange, onClose, onPreviewSound, pr
             <section><small>{t('movimiento')}</small><div className="set-options">{flag('smoothScroll', 'cambio de línea suave')}</div></section>
           </>}
           {tab === 'vivo' && <>
+            <section><small>{t('modo flow')}</small>{group('flow', FLOW)}<small className="set-help">{t('el brillo de la zona de escritura sube cuando escribes limpio y seguido, y baja si fallas o te detienes')}</small></section>
             <section><small>{t('progreso del test')}</small>{group('progress', PROGRESS)}</section>
             <section><small>{t('mostrar mientras escribes')}</small>
               <div className="set-options">{flag('live', 'wpm')}{flag('liveAcc', 'precisión')}{flag('liveBurst', 'ráfaga', 'velocidad de tu última palabra')}</div>

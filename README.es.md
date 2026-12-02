@@ -53,6 +53,7 @@ Escribe rápido, escribe limpio, y entiende qué te frena.
 - **Fantasma configurable:** puede correr a tu récord, al promedio de tus últimos 10 tests, a lo mejor de las últimas 24 h, a tu test anterior o a una velocidad fija. Mientras escribes ves *▲ 12 letras* si vas adelante o *▼ 5* si vas atrás.
 - **Palabra por palabra y repetición:** al terminar ves la velocidad y los errores de cada palabra (las lentas subrayadas), lo que escribiste en realidad, puedes **repetir tu test** a 1× o 2× con tu récord corriendo al lado y practicar tus palabras más lentas en un clic.
 - **En vivo:** wpm, precisión y **ráfaga** (la velocidad de tu última palabra), cada uno opcional.
+- **Modo flow:** el brillo de la zona de escritura sube mientras escribes limpio y seguido, cae fuerte si fallas y se apaga si te detienes. Tres niveles (apagado, ligero, intenso), y en el resultado ves tu mejor flow.
 - **Práctica libre:** un botón para entrenar sin que el test cuente en tu historial, tus récords ni tu nivel.
 
 ### Progreso
@@ -76,7 +77,7 @@ Ajustes ⚙ en siete pestañas, con **buscador** (escribe "cinta" o "pitido" y t
 
 | Pestaña | Opciones |
 |---|---|
-| **tema** | 39 temas, todos con contraste WCAG verificado por pruebas automáticas, como tarjetas pintadas con sus propios colores (pasa el mouse por una para verla en toda la página):<br>• *sistema*, que sigue el modo claro u oscuro de tu dispositivo<br>• 5 monocromáticos<br>• 6 con efectos animados: **RGB** (el acento recorre el arcoíris), **neón** (texto y cursor que brillan), **aurora** (luces suaves que se mueven al fondo), **synthwave** (un horizonte retro con cuadrícula), **matrix** (caracteres verdes que caen) y **cristal** (paneles translúcidos esmerilados). Se apagan con el ajuste "efectos animados" o si tu sistema pide reducir movimiento<br>• 11 propios: lila, lavanda, sakura, matcha, ámbar, océano, medianoche, bosque, café, arena y menta<br>• Catppuccin (Mocha y Latte), Rosé Pine, Nord, Gruvbox, Tokyo Night, Everforest, Dracula, Monokai, Solarized, One Dark, Ayu, Kanagawa, Night Owl y GitHub Dark<br>• 🎲 *sorpréndeme*, o un tema distinto en cada visita |
+| **tema** | 41 temas, todos con contraste WCAG verificado por pruebas automáticas, como tarjetas pintadas con sus propios colores (pasa el mouse por una para verla en toda la página):<br>• *sistema*, que sigue el modo claro u oscuro de tu dispositivo<br>• 5 monocromáticos<br>• 8 con efectos animados (además, **sakura** con pétalos que caen y **liquid glass** con un brillo que sigue tu cursor): **RGB** (el acento recorre el arcoíris), **neón** (texto y cursor que brillan), **aurora** (luces suaves que se mueven al fondo), **synthwave** (un horizonte retro con cuadrícula), **matrix** (caracteres verdes que caen) y **cristal** (paneles translúcidos esmerilados). Se apagan con el ajuste "efectos animados" o si tu sistema pide reducir movimiento<br>• 11 propios: lila, lavanda, sakura, matcha, ámbar, océano, medianoche, bosque, café, arena y menta<br>• Catppuccin (Mocha y Latte), Rosé Pine, Nord, Gruvbox, Tokyo Night, Everforest, Dracula, Monokai, Solarized, One Dark, Ayu, Kanagawa, Night Owl y GitHub Dark<br>• 🎲 *sorpréndeme*, o un tema distinto en cada visita |
 | **texto** | 10 fuentes (Cascadia Code es la insignia) o una **fuente instalada** en tu equipo. Además: tamaño, 2 a 4 líneas visibles y ancho |
 | **cursor** | Estilo (línea, bloque, subrayado o contorno), movimiento (suave, rápido o instantáneo) y fantasma con su propio estilo |
 | **vista** | **Modo cinta** (una sola línea que se desliza), resaltar la letra o la palabra, palabras escritas normales, atenuadas u ocultas, **teclado en pantalla** que marca la siguiente tecla o reacciona a lo que presionas, y cambio de línea suave |
@@ -124,7 +125,7 @@ Requiere Node 22.18 o superior: las pruebas corren los `.ts` directamente con No
 ```bash
 npm install
 npm run dev     # http://localhost:5280
-npm run check   # pruebas: cálculos, sincronización, niveles, rankings, traducciones y contraste de los 39 temas (incluyendo cada color del ciclo RGB)
+npm run check   # pruebas: cálculos, sincronización, niveles, rankings, traducciones y contraste de los 41 temas (incluyendo cada color del ciclo RGB)
 npm run lint
 npm run build
 ```

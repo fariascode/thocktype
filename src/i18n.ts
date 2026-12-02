@@ -14,7 +14,8 @@ let current: UiLang = detectUiLang()
 export const uiLang = () => current
 export function setUiLang(l: UiLang) {
   current = l
-  if (typeof document !== 'undefined') document.documentElement.lang = l
+  // only when it changed: this runs on every render, and even rewriting the same value invalidates every element's styles (:lang())
+  if (typeof document !== 'undefined' && document.documentElement.lang !== l) document.documentElement.lang = l
 }
 
 // t('reto #{n}', { n: 4 }) → "challenge #4" in English
