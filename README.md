@@ -53,7 +53,7 @@ Type fast, type clean, and find out what's slowing you down.
 - **Configurable ghost:** it can race at your record, your last-10 average, your best of the last 24 h, your previous test or a fixed speed. While you type you see *▲ 12 letters* when ahead or *▼ 5* when behind.
 - **Word by word and replay:** after the test you see the speed and errors of each word (slow ones underlined) and what you actually typed. You can **replay your test** at 1× or 2× with your record running alongside, and practice your slowest words in one click.
 - **Live stats:** wpm, accuracy and **burst** (the speed of your last word), each optional.
-- **Flow mode:** the glow around the typing area rises while you type clean and steady, drops hard if you slip and fades if you pause. Three levels (off, light, strong), and the result screen shows your best flow.
+- **Flow mode (off by default, turn it on in Settings → live):** the glow around the typing area rises while you type clean and steady, drops hard if you slip and fades if you pause. Three levels (off, light, strong), and the result screen shows your best flow.
 - **Free practice:** one button to train without the test counting toward your history, records or level.
 
 ### Progress

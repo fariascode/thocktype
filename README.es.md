@@ -53,7 +53,7 @@ Escribe rápido, escribe limpio, y entiende qué te frena.
 - **Fantasma configurable:** puede correr a tu récord, al promedio de tus últimos 10 tests, a lo mejor de las últimas 24 h, a tu test anterior o a una velocidad fija. Mientras escribes ves *▲ 12 letras* si vas adelante o *▼ 5* si vas atrás.
 - **Palabra por palabra y repetición:** al terminar ves la velocidad y los errores de cada palabra (las lentas subrayadas), lo que escribiste en realidad, puedes **repetir tu test** a 1× o 2× con tu récord corriendo al lado y practicar tus palabras más lentas en un clic.
 - **En vivo:** wpm, precisión y **ráfaga** (la velocidad de tu última palabra), cada uno opcional.
-- **Modo flow:** el brillo de la zona de escritura sube mientras escribes limpio y seguido, cae fuerte si fallas y se apaga si te detienes. Tres niveles (apagado, ligero, intenso), y en el resultado ves tu mejor flow.
+- **Modo flow (apagado por defecto, se activa en Ajustes → en vivo):** el brillo de la zona de escritura sube mientras escribes limpio y seguido, cae fuerte si fallas y se apaga si te detienes. Tres niveles (apagado, ligero, intenso), y en el resultado ves tu mejor flow.
 - **Práctica libre:** un botón para entrenar sin que el test cuente en tu historial, tus récords ni tu nivel.
 
 ### Progreso
