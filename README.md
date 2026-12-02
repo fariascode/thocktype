@@ -76,7 +76,7 @@ Settings ⚙ in seven tabs, with **search** (type "tape" or "beep" and it takes 
 
 | Tab | Options |
 |---|---|
-| **theme** | 36 themes, all with WCAG contrast checked by automated tests, shown as cards painted in their own colors (hover one to preview it on the whole page):<br>• *system*, which follows your device's light or dark mode<br>• 5 monochrome themes<br>• 3 with animated effects: **RGB** (the accent cycles through the rainbow), **neon** (glowing text and caret) and **aurora** (soft lights drifting behind the page). They switch off with the "animated effects" setting or when your system asks for reduced motion<br>• 11 of our own: lilac, lavender, sakura, matcha, amber, ocean, midnight, forest, coffee, sand and mint<br>• Catppuccin (Mocha and Latte), Rosé Pine, Nord, Gruvbox, Tokyo Night, Everforest, Dracula, Monokai, Solarized, One Dark, Ayu, Kanagawa, Night Owl and GitHub Dark<br>• 🎲 *surprise me*, or a new theme on every visit |
+| **theme** | 39 themes, all with WCAG contrast checked by automated tests, shown as cards painted in their own colors (hover one to preview it on the whole page):<br>• *system*, which follows your device's light or dark mode<br>• 5 monochrome themes<br>• 6 with animated effects: **RGB** (the accent cycles through the rainbow), **neon** (glowing text and caret), **aurora** (soft lights drifting behind the page), **synthwave** (a retro grid horizon), **matrix** (falling green characters) and **glass** (frosted translucent panels). They switch off with the "animated effects" setting or when your system asks for reduced motion<br>• 11 of our own: lilac, lavender, sakura, matcha, amber, ocean, midnight, forest, coffee, sand and mint<br>• Catppuccin (Mocha and Latte), Rosé Pine, Nord, Gruvbox, Tokyo Night, Everforest, Dracula, Monokai, Solarized, One Dark, Ayu, Kanagawa, Night Owl and GitHub Dark<br>• 🎲 *surprise me*, or a new theme on every visit |
 | **text** | 10 fonts (Cascadia Code is the signature one) or a **font installed** on your computer. Also: size, 2 to 4 visible lines and width |
 | **caret** | Style (line, block, underline or outline), motion (smooth, fast or instant) and a ghost with its own style |
 | **view** | **Tape mode** (a single sliding line), highlight the letter or the word, typed words normal, dimmed or hidden, an **on-screen keyboard** that marks the next key or reacts to what you press, and smooth line changes |
@@ -124,7 +124,7 @@ Needs Node 22.18 or newer: the tests run the `.ts` files directly with Node.
 ```bash
 npm install
 npm run dev     # http://localhost:5280
-npm run check   # tests: calculations, sync, levels, leaderboards, translations and contrast of all 36 themes (every color of the RGB cycle included)
+npm run check   # tests: calculations, sync, levels, leaderboards, translations and contrast of all 39 themes (every color of the RGB cycle included)
 npm run lint
 npm run build
 ```
