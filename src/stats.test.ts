@@ -1,6 +1,6 @@
 // Self-check: run with `npm run check`
 import assert from 'node:assert'
-import { correctChars, wpm, consistency, charStats, streak, modeKey, bestWpm, mergeKeys, weakKeys, dailyCounts, dayKey, longestStreak, type Result } from './stats.ts'
+import { correctChars, wpm, consistency, charStats, streak, modeKey, bestWpm, mergeKeys, weakKeys, dailyCounts, dayKey, longestStreak, countsForRanking, type Result } from './stats.ts'
 
 const ks = mergeKeys({ hits: { a: 10, b: 20 }, errs: { a: 1 } }, { hits: { a: 10, c: 20, ',': 20 }, errs: { b: 10, c: 2, ',': 15 } })
 assert.deepEqual(ks.hits, { a: 20, b: 20, c: 20, ',': 20 })
@@ -58,3 +58,18 @@ const ts = tagStats(tagged) // overall average 80
 assert.deepEqual(ts.map(t => [t.tag, t.tests, t.avg, t.best, t.diff]), [['noche', 2, 90, 100, 10], ['cansado', 1, 80, 80, 0]])
 assert.deepEqual(tagStats([]), [])
 console.log('tags ok')
+
+// leaderboard eligibility: only plain timed tests of 15, 30 or 60 s
+{
+  const ok = { mode: 'time' as const, value: 30 }
+  assert.equal(countsForRanking(ok), true)
+  assert.equal(countsForRanking({ value: 15 }), true) // old results had no mode: they were time tests
+  assert.equal(countsForRanking({ mode: 'words', value: 10 }), false)
+  assert.equal(countsForRanking({ mode: 'daily', value: 0 }), false)
+  assert.equal(countsForRanking({ ...ok, value: 120 }), false)
+  assert.equal(countsForRanking({ ...ok, punct: true }), false)
+  assert.equal(countsForRanking({ ...ok, numbers: true }), false)
+  assert.equal(countsForRanking({ ...ok, plain: true }), false)
+  assert.equal(countsForRanking({ ...ok, rules: ['blind'] }), false)
+  assert.equal(countsForRanking({ ...ok, rules: [] }), true)
+}
