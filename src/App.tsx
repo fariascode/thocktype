@@ -265,10 +265,11 @@ export default function App() {
     if (uid) getMyProfile(uid).then(setMe)
   }, [uid])
   const [syncState, setSyncState] = useState<'idle' | 'syncing' | 'ok' | 'error'>('idle')
+  const [syncIssue, setSyncIssue] = useState('') // why the last sync failed, shown in the account menu
   const applySync = useCallback((p: Promise<Synced>) => {
     setSyncState('syncing')
-    p.then(d => { setHistory(d.history); setDaily(d.daily); setKeyStats(d.keys); setSyncState(d.failed ? 'error' : 'ok') })
-      .catch(() => setSyncState('error')) // data stays local and is retried on the next sync
+    p.then(d => { setHistory(d.history); setDaily(d.daily); setKeyStats(d.keys); setSyncState(d.failed ? 'error' : 'ok'); setSyncIssue(d.failed ?? '') })
+      .catch(e => { setSyncState('error'); setSyncIssue(e instanceof Error ? e.message : '') }) // data stays local and is retried on the next sync
   }, [])
   useEffect(() => {
     if (!uid) { setSyncState('idle'); return }
@@ -863,7 +864,7 @@ export default function App() {
       )}
       {phase !== 'running' && <SiteFooter theme={s.theme} onTheme={() => { openOnTab('tema'); setSettingsOpen(true) }} />}
       {auth === 'account' && session && (
-        <AccountMenu session={session} me={me} syncState={syncState} anchor={acctAnchor}
+        <AccountMenu session={session} me={me} syncState={syncState} syncIssue={syncIssue} anchor={acctAnchor}
           stats={{ ...(l => ({ level: l.level, progress: l.progress }))(levelOf(xp)), title: titleFor(levelOf(xp).level), tests: history.length, best: Math.max(0, ...history.map(r => r.wpm)), streak: days }}
           onClose={closeAuth} onEdit={() => setAuth('profile')} onOpenProfile={name => go(`/u/${name}`)}
           onHistory={() => { go('/'); setView('history') }} onSettings={() => setSettingsOpen(true)} />
