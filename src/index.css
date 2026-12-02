@@ -282,6 +282,18 @@ header { transition: opacity var(--t) var(--ease); }
   --accent: #58a6ff; --err: #f85149;
 }
 
+/* effect themes: these are their fixed palettes; the motion and glow live in the "effects" block at the end of the file */
+:root[data-theme='rgb'], [data-preview='rgb'] {
+  --bg: #0d0d12; --surface: #14141b; --surface-2: #1b1b24; --border: #2b2b38;
+  --text-1: #f3f3f7; --text-2: #b8b8c6; --text-3: #72728a; --dim: #72728a;
+  --accent: #ff4fd8; --err: #ff8fa8;
+}
+:root[data-theme='aurora'], [data-preview='aurora'] {
+  --bg: #08121a; --surface: #0e1b26; --surface-2: #142532; --border: #1f3a4a;
+  --text-1: #e7f6f2; --text-2: #a8c7c4; --text-3: #62868a; --dim: #62868a;
+  --accent: #6ee7b7; --err: #fb8aa0;
+}
+
 /* ── Base ─────────────────────────────────────────────────────────────── */
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -1099,3 +1111,46 @@ button.danger { border-color: var(--err); color: var(--err); }
 /* leaderboard: what counts, said up front */
 .rk-sub { text-align: left; margin: -2px 0 10px; }
 .hint .on { margin-left: 8px; }
+
+/* ── Effect themes: RGB, neon and aurora ──────────────────────────────────
+   Everything is scoped to data-fx='on' (settings → "efectos animados") and switched off by prefers-reduced-motion.
+   Glow and motion only go on the caret, typed words, accent and background, never on the words still to type. */
+@property --hue { syntax: '<number>'; inherits: true; initial-value: 0; }
+@keyframes rgb-hue { to { --hue: 360; } }
+
+/* RGB: the accent walks the whole rainbow. steps() keeps the style updates to ~11 per second: smooth to the eye, cheap while typing */
+:root[data-fx='on'][data-theme='rgb'] { --accent: hsl(var(--hue) 90% 64%); animation: rgb-hue 16s steps(180) infinite; }
+:root[data-fx='on'][data-theme='rgb'] .caret, :root[data-fx='on'][data-theme='rgb'] .ghost.on { box-shadow: 0 0 10px var(--accent); }
+:root[data-fx='on'][data-theme='rgb'] .progress-bar > span, :root[data-fx='on'][data-theme='rgb'] .lv-bar > span { box-shadow: 0 0 10px var(--accent); }
+:root[data-fx='on'][data-theme='rgb'] button.on { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 14px color-mix(in srgb, var(--accent) 28%, transparent); }
+/* the RGB card in the picker cycles too, so you see what you're choosing */
+[data-fx='on'] .theme-card[data-preview='rgb'] { --accent: hsl(var(--hue) 90% 64%); animation: rgb-hue 16s steps(180) infinite; }
+
+/* neon: typed words and caret glow like a tube, panels get a faint rim light, the logo breathes */
+@keyframes neon-breathe { 0%, 100% { text-shadow: 0 0 6px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 25%, transparent); }
+  50% { text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 28px color-mix(in srgb, var(--accent) 40%, transparent); } }
+:root[data-fx='on'][data-theme='neon'] .ok { text-shadow: 0 0 9px color-mix(in srgb, var(--accent) 50%, transparent); }
+:root[data-fx='on'][data-theme='neon'] .caret { box-shadow: 0 0 6px var(--accent), 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent); }
+:root[data-fx='on'][data-theme='neon'] h1 { animation: neon-breathe 3.2s ease-in-out infinite; }
+:root[data-fx='on'][data-theme='neon'] .card, :root[data-fx='on'][data-theme='neon'] .status { border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 10%, transparent); }
+:root[data-fx='on'][data-theme='neon'] button.on { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent); }
+:root[data-fx='on'][data-theme='neon'] .progress-bar > span, :root[data-fx='on'][data-theme='neon'] .lv-bar > span, :root[data-fx='on'][data-theme='neon'] .ring-arc { box-shadow: 0 0 10px var(--accent); }
+
+/* aurora: three soft lights drift behind the page; panels turn slightly translucent so the light shows through (no backdrop blur: too heavy) */
+@keyframes aurora-drift {
+  from { transform: translate3d(-4%, -3%, 0) rotate(-3deg) scale(1.05); }
+  to { transform: translate3d(5%, 4%, 0) rotate(4deg) scale(1.18); }
+}
+:root[data-fx='on'][data-theme='aurora'] body::before {
+  content: ''; position: fixed; inset: -18%; z-index: -1; pointer-events: none; will-change: transform; /* no blur filter: the gradients are already soft, and blurring a screen-sized layer is what makes weak GPUs stutter */
+  background:
+    radial-gradient(40% 36% at 20% 26%, rgb(52 211 153 / .30), transparent 70%),
+    radial-gradient(38% 40% at 80% 20%, rgb(139 92 246 / .32), transparent 70%),
+    radial-gradient(46% 40% at 56% 86%, rgb(56 189 248 / .24), transparent 70%);
+  animation: aurora-drift 38s ease-in-out infinite alternate;
+}
+:root[data-fx='on'][data-theme='aurora'] .card, :root[data-fx='on'][data-theme='aurora'] .status { background: color-mix(in srgb, var(--surface) 82%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-fx='on'][data-theme='rgb'], [data-fx='on'] .theme-card[data-preview='rgb'], :root[data-fx='on'][data-theme='neon'] h1, :root[data-fx='on'][data-theme='aurora'] body::before { animation: none; }
+}

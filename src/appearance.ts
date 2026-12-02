@@ -4,12 +4,15 @@ export const THEMES = {
   dark: 'carbón', light: 'claro', paper: 'papel', ink: 'tinta', contrast: 'contraste',
   lila: 'lila', lavanda: 'lavanda', sakura: 'sakura', matcha: 'matcha', ambar: 'ámbar', oceano: 'océano',
   medianoche: 'medianoche', bosque: 'bosque', neon: 'neón', cafe: 'café', arena: 'arena', menta: 'menta',
+  rgb: 'RGB', aurora: 'aurora',
   catppuccin: 'catppuccin', rosepine: 'rosé pine', nord: 'nord', gruvbox: 'gruvbox', tokyonight: 'tokyo night',
   everforest: 'everforest', dracula: 'dracula', monokai: 'monokai', solarized: 'solarized', solarlight: 'solarized claro',
   onedark: 'one dark', ayu: 'ayu', kanagawa: 'kanagawa', nightowl: 'night owl', latte: 'catppuccin latte', githubdark: 'github dark',
 } as const
 export const MONO_THEMES = ['auto', 'dark', 'light', 'paper', 'ink', 'contrast'] as const
-export const ORIGINAL_THEMES = ['lila', 'lavanda', 'sakura', 'matcha', 'ambar', 'oceano', 'medianoche', 'bosque', 'neon', 'cafe', 'arena', 'menta'] as const
+export const ORIGINAL_THEMES = ['lila', 'lavanda', 'sakura', 'matcha', 'ambar', 'oceano', 'medianoche', 'bosque', 'cafe', 'arena', 'menta'] as const
+// themes with moving light: glow, a drifting aurora, a color cycle (all of them still have a fixed palette for "efectos animados" off)
+export const EFFECT_THEMES = ['rgb', 'neon', 'aurora'] as const
 export const SIZES = { s: 'chico', m: 'normal', l: 'grande', xl: 'enorme' } as const
 export const FONTS = {
   cascadia: 'Cascadia Code', jetbrains: 'JetBrains Mono', plex: 'IBM Plex Mono', space: 'Space Mono', fira: 'Fira Code',
@@ -45,6 +48,7 @@ export type Appearance = {
   theme: Theme; size: Size; font: Font; caret: Caret; lines: Lines; width: Width; caretMotion: CaretMotion; focus: boolean
   ghostStyle: Caret; liveColor: keyof typeof LIVE_COLORS; highlight: keyof typeof HIGHLIGHTS; typedEffect: keyof typeof TYPED_EFFECTS
   tape: keyof typeof TAPE; tapeMargin: keyof typeof TAPE_MARGINS; smoothScroll: boolean; graphZero: boolean; localFont: string
+  effects: boolean // animated effects of the effect themes
 }
 
 // "sistema" follows the device's light/dark setting
@@ -72,7 +76,7 @@ export function applyAppearance(a: Appearance) {
   d.theme = resolveTheme(a.theme); d.size = a.size; d.font = a.font; d.caret = a.caret; d.lines = a.lines; d.width = a.width
   d.caretMotion = a.caretMotion; d.focus = a.focus ? 'on' : 'off'
   d.ghostStyle = a.ghostStyle; d.liveColor = a.liveColor; d.highlight = a.highlight; d.typedEffect = a.typedEffect
-  d.tape = a.tape; d.smoothScroll = a.smoothScroll ? 'on' : 'off'; d.graphZero = a.graphZero ? 'on' : 'off'
+  d.fx = a.effects ? 'on' : 'off'; d.tape = a.tape; d.smoothScroll = a.smoothScroll ? 'on' : 'off'; d.graphZero = a.graphZero ? 'on' : 'off'
   // an installed font, typed by name; quotes and css punctuation are stripped so it can't break out of the value
   const local = a.localFont.replace(/['";{}()\\]/g, '').trim()
   document.documentElement.style.setProperty('--local-font', local ? `'${local}'` : "'Cascadia Code'")
@@ -88,6 +92,7 @@ export const SWATCH: Record<Theme, [string, string]> = {
   ambar: ['#0f0c05', '#ffb000'], oceano: ['#0d1b2a', '#5ec8f2'], catppuccin: ['#181825', '#cba6f7'],
   rosepine: ['#191724', '#c4a7e7'], nord: ['#2e3440', '#88c0d0'], gruvbox: ['#282828', '#fabd2f'],
   tokyonight: ['#1a1b26', '#7aa2f7'], everforest: ['#2d353b', '#a7c080'], dracula: ['#282a36', '#bd93f9'],
+  rgb: ['#0d0d12', '#ff4fd8'], aurora: ['#08121a', '#6ee7b7'],
   monokai: ['#272822', '#a6e22e'], solarized: ['#002b36', '#b58900'], solarlight: ['#fdf6e3', '#2076b4'],
   medianoche: ['#0b1020', '#8fb4ff'], bosque: ['#0f1a14', '#6fdc9b'], neon: ['#150b24', '#ff4fd8'], cafe: ['#1a1410', '#e0a96d'],
   arena: ['#f4ede1', '#b5562c'], menta: ['#eef6f2', '#1f8a64'], onedark: ['#282c34', '#61afef'], ayu: ['#0b0e14', '#e6b450'],
