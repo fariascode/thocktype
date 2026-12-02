@@ -3,11 +3,18 @@ import { useEffect, useRef, useState } from 'react'
 import { loadBoard, type Board, type BoardRow } from './leaderboard'
 import { BASE_LANGS, CODE_LANGS, EXTRA_LANGS, LANGS, isCode, type Lang } from './words'
 
-type Props = { uid?: string; hasUsername: boolean; lang: Lang; onOpenProfile: (username: string) => void; onOpenFriends: () => void }
+type Props = {
+  uid?: string; hasUsername: boolean; lang: Lang; duration: number; pool: number // your current test settings: the board opens on them
+  onOpenProfile: (username: string) => void; onOpenFriends: () => void; onStartTest: (b: Board) => void
+}
 
 // All-time / weekly leaderboard for 15, 30 and 60 s tests. Your own row is always included, even outside the top 50.
-export default function LeaderboardPage({ uid, hasUsername, lang, onOpenProfile, onOpenFriends }: Props) {
-  const [b, setB] = useState<Board>({ lang, value: 30, pool: 200, week: false, friends: false }) // 30 s is the app's default test
+export default function LeaderboardPage({ uid, hasUsername, lang, duration, pool, onOpenProfile, onOpenFriends, onStartTest }: Props) {
+  const [b, setB] = useState<Board>({
+    lang, week: false, friends: false,
+    value: ([15, 30, 60].includes(duration) ? duration : 30) as Board['value'], // the board opens on the test you usually do
+    pool: (pool === 1000 ? null : [200, 5000, 10000].includes(pool) ? pool : 200) as Board['pool'], // 1k is stored as no pool
+  })
   const [rows, setRows] = useState<BoardRow[] | null | 'error'>(null)
   const list = useRef<HTMLOListElement>(null)
   useEffect(() => {
@@ -31,6 +38,7 @@ export default function LeaderboardPage({ uid, hasUsername, lang, onOpenProfile,
           <h2>{t('ranking')}</h2>
           {me && <button className="on" onClick={jumpToMe}>{t('mi lugar')} · #{me.place}</button>}
         </div>
+        <p className="hint rk-sub">{t('solo cuentan los tests de tiempo de 15, 30 y 60 s, no los de palabras ni el reto diario')}</p>
         <div className="board-filters">
           <div className="seg">{chip('value', 15, '15 s')}{chip('value', 30, '30 s')}{chip('value', 60, '60 s')}</div>
           <div className="seg">
@@ -53,11 +61,13 @@ export default function LeaderboardPage({ uid, hasUsername, lang, onOpenProfile,
 
         <div className="ranking">
           {rows === null && <p className="hint">{t('cargando ranking…')}</p>}
-          {rows === 'error' && <p className="hint">{t('sin conexión: el ranking se verá cuando vuelvas a estar en línea')}</p>}
+          {rows === 'error' && <p className="hint">{t(b.friends ? 'no se pudo cargar el ranking de amigos. Inténtalo más tarde.' : 'sin conexión: el ranking se verá cuando vuelvas a estar en línea')}</p>}
           {alone && (
             <p className="hint">{t('ninguno de tus amigos tiene un resultado en este ranking todavía.')} <button className="inline-btn" onClick={onOpenFriends}>{t('buscar amigos')}</button></p>
           )}
-          {Array.isArray(rows) && !rows.length && !b.friends && <p className="hint">{t('aún nadie en este ranking. ¡haz un test de {n} s y sé el primero!', { n: b.value })}</p>}
+          {Array.isArray(rows) && !rows.length && !b.friends && (
+            <p className="hint">{t('aún nadie en este ranking. ¡haz un test de {n} s y sé el primero!', { n: b.value })} <button className="on" onClick={() => onStartTest(b)}>{t('hacer un test de {n} s', { n: b.value })}</button></p>
+          )}
           {Array.isArray(rows) && rows.length > 0 && (
             <ol ref={list}>
               {rows.map((r, i) => (

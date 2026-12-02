@@ -18,6 +18,11 @@ export function consistency(samples: number[]): number {
   return Math.max(0, Math.min(100, 100 - (sd / mean) * 100))
 }
 
+// can this result enter the global leaderboard? Mirrors the server's rules that the app can know (the server still decides),
+// so the result screen can explain why a test doesn't count
+export const countsForRanking = (r: Pick<Result, 'mode' | 'value' | 'punct' | 'numbers' | 'plain' | 'rules'>) =>
+  (r.mode ?? 'time') === 'time' && [15, 30, 60].includes(r.value ?? 0) && !r.punct && !r.numbers && !r.plain && !r.rules?.length
+
 export type Mode = 'time' | 'words' | 'quote' | 'zen' | 'custom' | 'practice' | 'daily' | 'wiki' | 'dictation'
 // duration = seconds the test lasted; value = 30 (s) in time mode or 50 (words) in words mode
 export type Result = {

@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import { flushSync } from 'react-dom'
 import { BASE_LANGS, CODE_LANGS, EXTRA_LANGS, LANGS, POOLS, bigramWords, isCode, listReady, loadFreq, plain, randomBlock, randomQuote, randomWords, weakWords, type Lang } from './words'
 import {
-  bestWpm, modeKey, charStats, consistency, correctChars, loadHistory, saveResult, streak, wpm,
+  bestWpm, countsForRanking, modeKey, charStats, consistency, correctChars, loadHistory, saveResult, streak, wpm,
   loadKeys, mergeKeys, saveKeys, weakKeys, DURATIONS, COUNTS, dayKey, type KeyStats, type Mode, type Result,
 } from './stats'
 import { chime, thock, tick } from './sound'
@@ -756,7 +756,8 @@ export default function App() {
       </header>
 
       {onFriends ? <FriendsPage uid={uid} onOpenProfile={name => go(`/u/${name}`)} onSignIn={() => setAuth('login')} />
-        : onBoard ? <LeaderboardPage uid={uid} hasUsername={!!me?.username} lang={tl(s)} onOpenProfile={name => go(`/u/${name}`)} onOpenFriends={() => go('/amigos')} />
+        : onBoard ? <LeaderboardPage uid={uid} hasUsername={!!me?.username} lang={tl(s)} duration={s.duration} pool={s.pool} onOpenProfile={name => go(`/u/${name}`)} onOpenFriends={() => go('/amigos')}
+          onStartTest={b => restart({ mode: 'time', duration: b.value, punct: false, numbers: false, plain: false, rules: NO_RULES, pool: b.pool ?? 1000, ...(isCode(b.lang) ? { lang: 'code' as Lang, codeLang: b.lang } : { lang: b.lang }) })} />
         : profileName ? <ProfilePage username={profileName} theme={s.theme} isMe={me?.username === profileName} uid={uid} onSignIn={() => setAuth('login')} />
         : view === 'history' ? <>
           <div className="card">
@@ -1035,6 +1036,9 @@ function ResultView({ r, theme, myName, signup, onNext, onDrill, onDrillWords, r
         <div title={t('correctos / incorrectos / extra / faltantes')}><small>{t('caracteres')}</small>{r.chars.correct}/{r.chars.incorrect}/{r.chars.extra}/{r.chars.missed}</div>
         <div><small>{t('modo')}</small>{modeName}{r.punct ? ' @' : ''}{r.numbers ? ' #' : ''}{r.rules?.length ? ` · ${r.rules.map(k => t(RULES[k as keyof Rules][0])).join(', ')}` : ''}{r.tags?.length ? ` · ${r.tags.map(t => '#' + t).join(' ')}` : ''}</div>
       </div>
+      {!countsForRanking(r) && r.mode !== 'daily' && r.failed === undefined && !r.unsaved && (
+        <p className="hint rk-sub">{t('este test no cuenta para el ranking: solo cuentan los de tiempo (15, 30 o 60 s) sin puntuación, números, reglas ni «sin acentos»')}</p>
+      )}
       {r.xpBefore !== undefined && <XpCard before={r.xpBefore} gained={xpFor(r)} />}
       {signup && (
         <div className="card signup-nudge">

@@ -217,5 +217,10 @@ const en: Record<string, string> = {
   // friends board
   'ninguno de tus amigos tiene un resultado en este ranking todavía.': 'none of your friends has a result on this board yet.', 'buscar amigos': 'find friends',
   'motivo': 'reason', 'algo no se pudo sincronizar': "something couldn't sync",
+  // leaderboard audit
+  'solo cuentan los tests de tiempo de 15, 30 y 60 s, no los de palabras ni el reto diario': "only timed tests of 15, 30 and 60 s count, not word tests or the daily challenge",
+  'hacer un test de {n} s': 'take a {n} s test',
+  'no se pudo cargar el ranking de amigos. Inténtalo más tarde.': "couldn't load the friends leaderboard. Try again later.",
+  'este test no cuenta para el ranking: solo cuentan los de tiempo (15, 30 o 60 s) sin puntuación, números, reglas ni «sin acentos»': "this test doesn't count for the leaderboard: only timed tests (15, 30 or 60 s) without punctuation, numbers, rules or «no accents» do",
 }
 export default en
