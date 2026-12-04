@@ -52,10 +52,10 @@ export function logoIntro(logo: HTMLElement) {
   if (seen) return
   const letters = [...logo.querySelectorAll<HTMLElement>('.lg')]
   const caret = logo.querySelector<HTMLElement>('.lg-caret')
-  return run(letters, ({ createTimeline, stagger, spring }) => {
+  return run(letters, ({ createTimeline, stagger, spring, steps }) => {
     const tl = createTimeline()
     tl.add(letters, { opacity: [0, 1], translateY: ['-0.18em', '0em'], scale: [0.86, 1], delay: stagger(55), ease: spring({ stiffness: 260, damping: 14 }) })
-    if (caret) tl.add(caret, { opacity: [0, 1, 0, 1, 0], duration: 900, ease: 'steps(4)' }, '-=150')
+    if (caret) tl.add(caret, { opacity: [0, 1, 0, 1, 0], duration: 900, ease: steps(4) }, '-=150')
   })
 }
 
